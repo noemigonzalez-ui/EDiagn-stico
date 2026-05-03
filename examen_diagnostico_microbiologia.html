@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen Diagnóstico — Microbiología</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --green-50: #EAF3DE;
+    --green-400: #639922;
+    --green-800: #27500A;
+    --red-50: #FCEBEB;
+    --red-400: #E24B4A;
+    --red-800: #791F1F;
+    --amber-50: #FAEEDA;
+    --amber-400: #BA7517;
+    --amber-800: #633806;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --purple-600: #534AB7;
+    --purple-800: #3C3489;
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #f5f3ee;
+    color: #2c2c2a;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--teal-800);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -30px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #9FE1CB;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .meta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .meta-bar span {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+  }
+  .meta-bar strong { color: #9FE1CB; }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .unit-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2.5rem 0 1rem;
+  }
+  .unit-label .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--teal-400);
+    flex-shrink: 0;
+  }
+  .unit-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--teal-600);
+    letter-spacing: 0.02em;
+  }
+
+  .question-card {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s;
+  }
+  .question-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .q-num {
+    background: var(--gray-50);
+    color: var(--gray-800);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-size: 0.97rem;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #1a1a18;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 7px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-100);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--gray-800);
+    user-select: none;
+  }
+  .option:hover { background: var(--gray-50); border-color: var(--gray-400); }
+  .option.selected { background: var(--teal-50); border-color: var(--teal-400); color: var(--teal-800); }
+  .option.correct  { background: var(--green-50); border-color: #639922; color: var(--green-800); }
+  .option.wrong    { background: var(--red-50); border-color: var(--red-400); color: var(--red-800); }
+  .option.reveal-correct { background: var(--green-50); border-color: #639922; color: var(--green-800); }
+
+  .option input[type="radio"] { display: none; }
+
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    color: var(--gray-800);
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .option.selected .option-letter  { background: var(--teal-400); color: white; }
+  .option.correct  .option-letter  { background: #639922; color: white; }
+  .option.wrong    .option-letter  { background: var(--red-400); color: white; }
+  .option.reveal-correct .option-letter { background: #639922; color: white; }
+
+  .feedback {
+    display: none;
+    margin-top: 0.8rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  .feedback.correct-msg { background: var(--green-50); color: var(--green-800); border-left: 3px solid #639922; }
+  .feedback.wrong-msg   { background: var(--red-50); color: var(--red-800); border-left: 3px solid var(--red-400); }
+  .feedback.show { display: block; }
+
+  .true-false .options { flex-direction: row; gap: 10px; }
+  .true-false .option  { flex: 1; justify-content: center; text-align: center; }
+
+  .submit-area {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  button#submit-btn {
+    background: var(--teal-600);
+    color: white;
+    border: none;
+    padding: 14px 3rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 100px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.1s;
+  }
+  button#submit-btn:hover  { background: var(--teal-800); }
+  button#submit-btn:active { transform: scale(0.98); }
+  button#submit-btn:disabled { background: var(--gray-400); cursor: not-allowed; }
+
+  button#reset-btn {
+    background: transparent;
+    color: var(--gray-600);
+    border: 1.5px solid var(--gray-100);
+    padding: 12px 2rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  button#reset-btn:hover { border-color: var(--gray-400); color: #1a1a18; }
+
+  #results {
+    display: none;
+    margin-top: 2rem;
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .score-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    border: 5px solid;
+  }
+  .score-ring.excellent { border-color: #639922; color: var(--green-800); background: var(--green-50); }
+  .score-ring.good      { border-color: var(--teal-400); color: var(--teal-800); background: var(--teal-50); }
+  .score-ring.average   { border-color: var(--amber-400); color: var(--amber-800); background: var(--amber-50); }
+  .score-ring.low       { border-color: var(--red-400); color: var(--red-800); background: var(--red-50); }
+
+  #results h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  #results p { font-size: 0.95rem; color: var(--gray-600); line-height: 1.6; max-width: 460px; margin: 0 auto; }
+
+  .score-detail {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .score-detail .item { text-align: center; }
+  .score-detail .num  { font-size: 1.4rem; font-weight: 600; }
+  .score-detail .lbl  { font-size: 0.78rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.08em; }
+  .num.c { color: var(--green-400); }
+  .num.w { color: var(--red-400); }
+  .num.s { color: var(--gray-400); }
+
+  .progress-bar-wrap {
+    background: var(--gray-50);
+    border-radius: 100px;
+    height: 6px;
+    margin: 1.5rem 0 0.5rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--teal-400);
+    border-radius: 100px;
+    transition: width 0.8s ease;
+  }
+
+  .unit-scores {
+    margin-top: 1.5rem;
+    text-align: left;
+    border-top: 1px solid var(--gray-100);
+    padding-top: 1.2rem;
+  }
+  .unit-scores h4 { font-size: 0.85rem; font-weight: 600; color: var(--gray-600); margin-bottom: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .unit-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.87rem; }
+  .unit-row .u-name { flex: 1; color: var(--gray-800); }
+  .unit-row .u-bar-wrap { width: 120px; background: var(--gray-50); border-radius: 100px; height: 5px; overflow: hidden; }
+  .unit-row .u-bar { height: 100%; border-radius: 100px; background: var(--teal-400); }
+  .unit-row .u-pct { width: 36px; text-align: right; font-weight: 600; color: var(--gray-800); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+  @media (max-width: 600px) {
+    .container { padding: 1.5rem 1rem 3rem; }
+    header { padding: 2rem 1.2rem 1.5rem; }
+    .meta-bar { gap: 1rem; }
+    .true-false .options { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Licenciatura en Ingeniería en Biotecnología</div>
+  <h1>Examen Diagnóstico<br>Microbiología</h1>
+  <p>Responde cada pregunta de forma honesta sin consultar fuentes. Este examen no tiene valor numérico; sirve para identificar tus conocimientos previos.</p>
+  <div class="meta-bar">
+    <span><strong>20</strong> preguntas</span>
+    <span><strong>4</strong> unidades</span>
+    <span>Clave: <strong>E-MIC-1</strong></span>
+    <span>Cuatrimestre <strong>3</strong></span>
+  </div>
+</header>
+
+<div class="container">
+  <h2 class="sr-only">Examen diagnóstico de Microbiología — responde todas las preguntas y presiona Calificar al final.</h2>
+
+  <form id="exam-form" onsubmit="return false;">
+
+    <!-- UNIDAD I -->
+    <div class="unit-label"><div class="dot"></div><h2>Unidad I · Microbiología y clasificación de microorganismos</h2></div>
+
+    <!-- Q1 -->
+    <div class="question-card" data-q="1" data-unit="1" data-correct="b">
+      <div class="q-header">
+        <span class="q-num">01</span>
+        <span class="q-text">¿Quién es considerado el "padre de la microbiología" por sus observaciones de microorganismos con lentes artesanales en el siglo XVII?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q1" value="a"><span class="option-letter">A</span> Louis Pasteur</label>
+        <label class="option"><input type="radio" name="q1" value="b"><span class="option-letter">B</span> Antonie van Leeuwenhoek</label>
+        <label class="option"><input type="radio" name="q1" value="c"><span class="option-letter">C</span> Robert Koch</label>
+        <label class="option"><input type="radio" name="q1" value="d"><span class="option-letter">D</span> Alexander Fleming</label>
+      </div>
+      <div class="feedback" id="fb-1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" data-q="2" data-unit="1" data-correct="c">
+      <div class="q-header">
+        <span class="q-num">02</span>
+        <span class="q-text">Los postulados de Koch establecen criterios para demostrar que un microorganismo específico es el agente causal de una enfermedad. ¿Cuál de los siguientes NO es uno de sus postulados?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q2" value="a"><span class="option-letter">A</span> El microorganismo debe estar presente en todos los casos de la enfermedad.</label>
+        <label class="option"><input type="radio" name="q2" value="b"><span class="option-letter">B</span> El microorganismo debe aislarse del hospedador enfermo y crecer en cultivo puro.</label>
+        <label class="option"><input type="radio" name="q2" value="c"><span class="option-letter">C</span> El microorganismo debe ser visible a simple vista en el tejido infectado.</label>
+        <label class="option"><input type="radio" name="q2" value="d"><span class="option-letter">D</span> El microorganismo debe causar la misma enfermedad al ser inoculado en un hospedador sano.</label>
+      </div>
+      <div class="feedback" id="fb-2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" data-q="3" data-unit="1" data-correct="a">
+      <div class="q-header">
+        <span class="q-num">03</span>
+        <span class="q-text">¿Cuál de los siguientes grupos de microorganismos son procariotas?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q3" value="a"><span class="option-letter">A</span> Bacterias y arqueas</label>
+        <label class="option"><input type="radio" name="q3" value="b"><span class="option-letter">B</span> Levaduras y hongos filamentosos</label>
+        <label class="option"><input type="radio" name="q3" value="c"><span class="option-letter">C</span> Protozoarios y algas</label>
+        <label class="option"><input type="radio" name="q3" value="d"><span class="option-letter">D</span> Virus y priones</label>
+      </div>
+      <div class="feedback" id="fb-3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" data-q="4" data-unit="1" data-correct="d">
+      <div class="q-header">
+        <span class="q-num">04</span>
+        <span class="q-text">La morfología de una bacteria descrita como "cocos en cadena" corresponde a:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q4" value="a"><span class="option-letter">A</span> Estafilococos</label>
+        <label class="option"><input type="radio" name="q4" value="b"><span class="option-letter">B</span> Diplococos</label>
+        <label class="option"><input type="radio" name="q4" value="c"><span class="option-letter">C</span> Tétradas</label>
+        <label class="option"><input type="radio" name="q4" value="d"><span class="option-letter">D</span> Estreptococos</label>
+      </div>
+      <div class="feedback" id="fb-4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card true-false" data-q="5" data-unit="1" data-correct="b">
+      <div class="q-header">
+        <span class="q-num">05</span>
+        <span class="q-text">Los virus son considerados organismos celulares porque contienen ribosomas propios para sintetizar proteínas.</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q5" value="a"><span class="option-letter">V</span> Verdadero</label>
+        <label class="option"><input type="radio" name="q5" value="b"><span class="option-letter">F</span> Falso</label>
+      </div>
+      <div class="feedback" id="fb-5"></div>
+    </div>
+
+    <!-- UNIDAD II -->
+    <div class="unit-label" style="margin-top:2.5rem"><div class="dot"></div><h2>Unidad II · Siembra, aislamiento, propagación y conservación</h2></div>
+
+    <!-- Q6 -->
+    <div class="question-card" data-q="6" data-unit="2" data-correct="c">
+      <div class="q-header">
+        <span class="q-num">06</span>
+        <span class="q-text">Un medio de cultivo que inhibe el crecimiento de ciertas bacterias mientras permite el de otras específicas se denomina:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q6" value="a"><span class="option-letter">A</span> Medio complejo</label>
+        <label class="option"><input type="radio" name="q6" value="b"><span class="option-letter">B</span> Medio diferencial</label>
+        <label class="option"><input type="radio" name="q6" value="c"><span class="option-letter">C</span> Medio selectivo</label>
+        <label class="option"><input type="radio" name="q6" value="d"><span class="option-letter">D</span> Medio de enriquecimiento</label>
+      </div>
+      <div class="feedback" id="fb-6"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-card" data-q="7" data-unit="2" data-correct="b">
+      <div class="q-header">
+        <span class="q-num">07</span>
+        <span class="q-text">La técnica de estría en placa se utiliza principalmente para:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q7" value="a"><span class="option-letter">A</span> Medir la concentración de bacterias en una muestra líquida</label>
+        <label class="option"><input type="radio" name="q7" value="b"><span class="option-letter">B</span> Obtener colonias aisladas a partir de una mezcla de microorganismos</label>
+        <label class="option"><input type="radio" name="q7" value="c"><span class="option-letter">C</span> Conservar cepas a largo plazo por congelación</label>
+        <label class="option"><input type="radio" name="q7" value="d"><span class="option-letter">D</span> Evaluar la sensibilidad a antibióticos</label>
+      </div>
+      <div class="feedback" id="fb-7"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card" data-q="8" data-unit="2" data-correct="a">
+      <div class="q-header">
+        <span class="q-num">08</span>
+        <span class="q-text">¿Cuál es el propósito del proceso de esterilización en autoclave antes de preparar medios de cultivo?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q8" value="a"><span class="option-letter">A</span> Eliminar todos los microorganismos y esporas presentes en el material</label>
+        <label class="option"><input type="radio" name="q8" value="b"><span class="option-letter">B</span> Reducir el pH del medio de cultivo</label>
+        <label class="option"><input type="radio" name="q8" value="c"><span class="option-letter">C</span> Aumentar la concentración de nutrientes del medio</label>
+        <label class="option"><input type="radio" name="q8" value="d"><span class="option-letter">D</span> Solidificar el agar a temperatura ambiente</label>
+      </div>
+      <div class="feedback" id="fb-8"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card" data-q="9" data-unit="2" data-correct="d">
+      <div class="q-header">
+        <span class="q-num">09</span>
+        <span class="q-text">La ATCC (American Type Culture Collection) es un banco de cepas que proporciona microorganismos de referencia. ¿Para qué sirven principalmente las cepas de referencia en biotecnología?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q9" value="a"><span class="option-letter">A</span> Para contaminar deliberadamente los cultivos industriales</label>
+        <label class="option"><input type="radio" name="q9" value="b"><span class="option-letter">B</span> Para sustituir el uso de medios de cultivo selectivos</label>
+        <label class="option"><input type="radio" name="q9" value="c"><span class="option-letter">C</span> Para eliminar microorganismos patógenos del laboratorio</label>
+        <label class="option"><input type="radio" name="q9" value="d"><span class="option-letter">D</span> Como controles en pruebas de identificación y validación de métodos</label>
+      </div>
+      <div class="feedback" id="fb-9"></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card true-false" data-q="10" data-unit="2" data-correct="a">
+      <div class="q-header">
+        <span class="q-num">10</span>
+        <span class="q-text">La liofilización es una técnica de conservación de microorganismos que combina congelación y deshidratación al vacío, permitiendo preservar cepas por largos periodos.</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q10" value="a"><span class="option-letter">V</span> Verdadero</label>
+        <label class="option"><input type="radio" name="q10" value="b"><span class="option-letter">F</span> Falso</label>
+      </div>
+      <div class="feedback" id="fb-10"></div>
+    </div>
+
+    <!-- UNIDAD III -->
+    <div class="unit-label" style="margin-top:2.5rem"><div class="dot"></div><h2>Unidad III · Técnicas de identificación de microorganismos</h2></div>
+
+    <!-- Q11 -->
+    <div class="question-card" data-q="11" data-unit="3" data-correct="b">
+      <div class="q-header">
+        <span class="q-num">11</span>
+        <span class="q-text">En la tinción de Gram, las bacterias Gram positivas se tiñen de color violeta-azul porque:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="a"><span class="option-letter">A</span> Carecen completamente de pared celular</label>
+        <label class="option"><input type="radio" name="q11" value="b"><span class="option-letter">B</span> Su gruesa capa de peptidoglucano retiene el complejo cristal violeta-yodo</label>
+        <label class="option"><input type="radio" name="q11" value="c"><span class="option-letter">C</span> Poseen una membrana externa de lipopolisacárido que fija el colorante</label>
+        <label class="option"><input type="radio" name="q11" value="d"><span class="option-letter">D</span> El alcohol desnaturaliza su membrana interna liberando la safranina</label>
+      </div>
+      <div class="feedback" id="fb-11"></div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="question-card" data-q="12" data-unit="3" data-correct="c">
+      <div class="q-header">
+        <span class="q-num">12</span>
+        <span class="q-text">¿Qué prueba bioquímica se utiliza para detectar la capacidad de una bacteria de producir la enzima catalasa?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="a"><span class="option-letter">A</span> Prueba de oxidasa</label>
+        <label class="option"><input type="radio" name="q12" value="b"><span class="option-letter">B</span> Prueba de indol</label>
+        <label class="option"><input type="radio" name="q12" value="c"><span class="option-letter">C</span> Adición de H₂O₂ al 3% y observación de burbujas</label>
+        <label class="option"><input type="radio" name="q12" value="d"><span class="option-letter">D</span> Prueba de fermentación de lactosa en agar MacConkey</label>
+      </div>
+      <div class="feedback" id="fb-12"></div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="question-card" data-q="13" data-unit="3" data-correct="a">
+      <div class="q-header">
+        <span class="q-num">13</span>
+        <span class="q-text">La tinción de Ziehl-Neelsen (ácido-alcohol resistencia) se emplea principalmente para identificar:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="a"><span class="option-letter">A</span> Mycobacterium tuberculosis y otros micobacterios</label>
+        <label class="option"><input type="radio" name="q13" value="b"><span class="option-letter">B</span> Levaduras del género Candida</label>
+        <label class="option"><input type="radio" name="q13" value="c"><span class="option-letter">C</span> Bacterias Gram negativas entéricas</label>
+        <label class="option"><input type="radio" name="q13" value="d"><span class="option-letter">D</span> Esporas de hongos ambientales</label>
+      </div>
+      <div class="feedback" id="fb-13"></div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="question-card" data-q="14" data-unit="3" data-correct="d">
+      <div class="q-header">
+        <span class="q-num">14</span>
+        <span class="q-text">La identificación molecular de microorganismos mediante la secuenciación del gen 16S rRNA es útil porque:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q14" value="a"><span class="option-letter">A</span> Es el método más económico y rápido disponible en cualquier laboratorio</label>
+        <label class="option"><input type="radio" name="q14" value="b"><span class="option-letter">B</span> Permite identificar hongos y protozoarios exclusivamente</label>
+        <label class="option"><input type="radio" name="q14" value="c"><span class="option-letter">C</span> Sustituye por completo a las pruebas bioquímicas tradicionales</label>
+        <label class="option"><input type="radio" name="q14" value="d"><span class="option-letter">D</span> Es altamente conservado entre bacterias y permite comparación filogenética</label>
+      </div>
+      <div class="feedback" id="fb-14"></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="question-card true-false" data-q="15" data-unit="3" data-correct="b">
+      <div class="q-header">
+        <span class="q-num">15</span>
+        <span class="q-text">Las pruebas bioquímicas como TSI (Triple Sugar Iron) evalúan directamente la estructura morfológica de la bacteria sin considerar su metabolismo.</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q15" value="a"><span class="option-letter">V</span> Verdadero</label>
+        <label class="option"><input type="radio" name="q15" value="b"><span class="option-letter">F</span> Falso</label>
+      </div>
+      <div class="feedback" id="fb-15"></div>
+    </div>
+
+    <!-- UNIDAD IV -->
+    <div class="unit-label" style="margin-top:2.5rem"><div class="dot"></div><h2>Unidad IV · Nutrición, crecimiento y metabolismo microbiano</h2></div>
+
+    <!-- Q16 -->
+    <div class="question-card" data-q="16" data-unit="4" data-correct="c">
+      <div class="q-header">
+        <span class="q-num">16</span>
+        <span class="q-text">En una curva de crecimiento bacteriano, ¿en qué fase la tasa de división celular es máxima y constante?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q16" value="a"><span class="option-letter">A</span> Fase lag (latencia)</label>
+        <label class="option"><input type="radio" name="q16" value="b"><span class="option-letter">B</span> Fase estacionaria</label>
+        <label class="option"><input type="radio" name="q16" value="c"><span class="option-letter">C</span> Fase logarítmica (log o exponencial)</label>
+        <label class="option"><input type="radio" name="q16" value="d"><span class="option-letter">D</span> Fase de muerte</label>
+      </div>
+      <div class="feedback" id="fb-16"></div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="question-card" data-q="17" data-unit="4" data-correct="a">
+      <div class="q-header">
+        <span class="q-num">17</span>
+        <span class="q-text">Los microorganismos que obtienen energía de compuestos orgánicos y carbono de fuentes orgánicas se denominan:</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q17" value="a"><span class="option-letter">A</span> Quimioheterótrofos</label>
+        <label class="option"><input type="radio" name="q17" value="b"><span class="option-letter">B</span> Fotolitoautótrofos</label>
+        <label class="option"><input type="radio" name="q17" value="c"><span class="option-letter">C</span> Quimioautótrofos</label>
+        <label class="option"><input type="radio" name="q17" value="d"><span class="option-letter">D</span> Fotoorganoheterótrofos</label>
+      </div>
+      <div class="feedback" id="fb-17"></div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="question-card" data-q="18" data-unit="4" data-correct="b">
+      <div class="q-header">
+        <span class="q-num">18</span>
+        <span class="q-text">¿Qué técnica de cuantificación microbiana mide la turbidez de un cultivo para estimar de forma indirecta la concentración celular?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18" value="a"><span class="option-letter">A</span> Conteo en cámara de Neubauer</label>
+        <label class="option"><input type="radio" name="q18" value="b"><span class="option-letter">B</span> Espectrofotometría (densidad óptica)</label>
+        <label class="option"><input type="radio" name="q18" value="c"><span class="option-letter">C</span> Recuento en placa por dilución seriada</label>
+        <label class="option"><input type="radio" name="q18" value="d"><span class="option-letter">D</span> Bioluminiscencia de ATP</label>
+      </div>
+      <div class="feedback" id="fb-18"></div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="question-card" data-q="19" data-unit="4" data-correct="d">
+      <div class="q-header">
+        <span class="q-num">19</span>
+        <span class="q-text">¿Cuál de los siguientes factores abióticos NO afecta directamente el crecimiento microbiano?</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q19" value="a"><span class="option-letter">A</span> Temperatura</label>
+        <label class="option"><input type="radio" name="q19" value="b"><span class="option-letter">B</span> pH</label>
+        <label class="option"><input type="radio" name="q19" value="c"><span class="option-letter">C</span> Presión osmótica</label>
+        <label class="option"><input type="radio" name="q19" value="d"><span class="option-letter">D</span> Color de la luz visible</label>
+      </div>
+      <div class="feedback" id="fb-19"></div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="question-card true-false" data-q="20" data-unit="4" data-correct="a">
+      <div class="q-header">
+        <span class="q-num">20</span>
+        <span class="q-text">La fermentación es un proceso de obtención de energía que ocurre en ausencia de oxígeno, en el cual un compuesto orgánico actúa como aceptor final de electrones.</span>
+      </div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q20" value="a"><span class="option-letter">V</span> Verdadero</label>
+        <label class="option"><input type="radio" name="q20" value="b"><span class="option-letter">F</span> Falso</label>
+      </div>
+      <div class="feedback" id="fb-20"></div>
+    </div>
+
+    <div class="submit-area">
+      <div id="warning" style="display:none; color:var(--amber-400); font-size:0.85rem; margin-bottom:1rem; font-weight:500;"></div>
+      <button type="button" id="submit-btn" onclick="gradeExam()">Calificar examen</button><br>
+      <button type="button" id="reset-btn" onclick="resetExam()">Reiniciar</button>
+    </div>
+  </form>
+
+  <div id="results">
+    <div id="score-ring-el"></div>
+    <h3 id="result-title"></h3>
+    <p id="result-msg"></p>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+    <div class="score-detail">
+      <div class="item"><div class="num c" id="r-correct">0</div><div class="lbl">Correctas</div></div>
+      <div class="item"><div class="num w" id="r-wrong">0</div><div class="lbl">Incorrectas</div></div>
+      <div class="item"><div class="num s" id="r-skip">0</div><div class="lbl">Sin responder</div></div>
+    </div>
+    <div class="unit-scores">
+      <h4>Desempeño por unidad</h4>
+      <div class="unit-row"><span class="u-name">U1 · Clasificación</span><div class="u-bar-wrap"><div class="u-bar" id="u1-bar" style="width:0%"></div></div><span class="u-pct" id="u1-pct">0%</span></div>
+      <div class="unit-row"><span class="u-name">U2 · Siembra y conservación</span><div class="u-bar-wrap"><div class="u-bar" id="u2-bar" style="width:0%"></div></div><span class="u-pct" id="u2-pct">0%</span></div>
+      <div class="unit-row"><span class="u-name">U3 · Identificación</span><div class="u-bar-wrap"><div class="u-bar" id="u3-bar" style="width:0%"></div></div><span class="u-pct" id="u3-pct">0%</span></div>
+      <div class="unit-row"><span class="u-name">U4 · Crecimiento y metabolismo</span><div class="u-bar-wrap"><div class="u-bar" id="u4-bar" style="width:0%"></div></div><span class="u-pct" id="u4-pct">0%</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const feedbacks = {
+  1: { correct: "Antonie van Leeuwenhoek (1632-1723) fue el primero en observar y describir microorganismos vivos usando microscopios artesanales, ganándose el título de padre de la microbiología.", wrong: "Respuesta incorrecta. Pasteur refutó la generación espontánea; Koch formuló los postulados de la enfermedad infecciosa; Fleming descubrió la penicilina. Fue Van Leeuwenhoek quien observó primero los 'animálculos'." },
+  2: { correct: "Correcto. Los postulados de Koch exigen que el agente causal esté presente en todos los enfermos, sea aislado en cultivo puro, reproduzca la enfermedad y sea re-aislado del nuevo enfermo. La visibilidad a simple vista no es un criterio.", wrong: "Incorrecto. La visibilidad macroscópica no forma parte de los postulados de Koch, que se basan en aislamiento en cultivo puro y reproducción experimental de la enfermedad." },
+  3: { correct: "Correcto. Bacterias y arqueas son los dos dominios de organismos procariotas: carecen de núcleo membranoso. Las levaduras, hongos, protozoarios y algas son eucariotas; los virus no son células.", wrong: "Incorrecto. Las bacterias y arqueas son los únicos procariotas. Las levaduras, hongos, protozoarios y algas son organismos eucariotas con núcleo definido." },
+  4: { correct: "Correcto. Estreptococo (strepto = cadena; coccus = esférico). Estafilococos forman racimos; diplococos, pares; tétradas, grupos de cuatro.", wrong: "Incorrecto. Los cocos en cadena son estreptococos. Los estafilococos se agrupan en racimos similares a un racimo de uvas." },
+  5: { correct: "Correcto, es Falso. Los virus no son organismos celulares; son entidades acelulares que carecen de ribosomas propios y dependen de la maquinaria celular del hospedador para replicarse.", wrong: "Incorrecto. Los virus no tienen ribosomas ni metabolismo propio. Son parásitos intracelulares obligados que utilizan los ribosomas de la célula hospedadora." },
+  6: { correct: "Correcto. Un medio selectivo favorece el crecimiento de ciertos microorganismos e inhibe el de otros (ej. MacConkey para Gram negativos). El diferencial permite distinguir por características metabólicas.", wrong: "Incorrecto. El medio selectivo inhibe el crecimiento de microorganismos no deseados. El diferencial distingue tipos por características observables como cambios de color." },
+  7: { correct: "Correcto. La técnica de estría en placa diluye progresivamente la muestra sobre la superficie de agar para obtener colonias aisladas y así trabajar con cultivos puros.", wrong: "Incorrecto. La estría en placa tiene como objetivo obtener colonias aisladas de un cultivo mixto, lo que permite identificar y trabajar con microorganismos individuales." },
+  8: { correct: "Correcto. El autoclave usa vapor a presión (121°C, 15 psi, 15-20 min) para eliminar todos los microorganismos, incluyendo esporas bacterianas, garantizando la esterilidad del material.", wrong: "Incorrecto. El propósito del autoclave es la esterilización: destruir todos los microorganismos viables incluyendo esporas resistentes, mediante calor húmedo a presión." },
+  9: { correct: "Correcto. Las cepas de referencia ATCC con características genéticas y fenotípicas bien documentadas se usan como controles positivos y negativos en pruebas diagnósticas, validación de métodos y control de calidad.", wrong: "Incorrecto. Las cepas de referencia sirven como controles estandarizados en pruebas de identificación, control de calidad microbiológico y validación de métodos analíticos." },
+  10: { correct: "Correcto. La liofilización (freeze-drying) congela la muestra y elimina el agua por sublimación al vacío, preservando microorganismos viables durante décadas.", wrong: "Incorrecto. Es Verdadero. La liofilización combina congelación con deshidratación al vacío y es una de las técnicas más confiables para conservación a largo plazo de cepas microbianas." },
+  11: { correct: "Correcto. La gruesa pared de peptidoglucano (20-80 nm) de las Gram positivas retiene el complejo cristal violeta-yodo tras el decolorado con alcohol-acetona, manteniéndolas violeta-azules.", wrong: "Incorrecto. Las Gram positivas retienen el colorante por su gruesa capa de peptidoglucano que impide la salida del complejo cristal violeta-yodo durante el decolorado." },
+  12: { correct: "Correcto. La prueba de catalasa consiste en añadir H₂O₂ al 3% a una colonia bacteriana: si produce burbujas de O₂, la bacteria posee catalasa (ej. Staphylococcus es catalasa positivo, Streptococcus negativo).", wrong: "Incorrecto. La detección de catalasa se realiza añadiendo peróxido de hidrógeno (H₂O₂) al 3%: la producción de burbujas indica actividad enzimática." },
+  13: { correct: "Correcto. La tinción de Ziehl-Neelsen detecta bacterias ácido-resistentes gracias a su alto contenido de ácidos micólicos en la pared celular, característica del género Mycobacterium.", wrong: "Incorrecto. La tinción de Ziehl-Neelsen es específica para micobacterias (ácido-alcohol resistentes) como M. tuberculosis, gracias a su pared rica en ácidos micólicos." },
+  14: { correct: "Correcto. El gen 16S rRNA es altamente conservado en bacterias pero con regiones variables que permiten distinguir géneros y especies, siendo una herramienta clave en taxonomía y filogenia bacteriana.", wrong: "Incorrecto. El gen 16S rRNA es altamente conservado evolutivamente, con regiones variables diagnósticas que permiten comparaciones filogenéticas y clasificación taxonómica precisa de bacterias." },
+  15: { correct: "Correcto, es Falso. Las pruebas bioquímicas como TSI evalúan precisamente las actividades metabólicas de la bacteria (fermentación de azúcares, producción de H₂S y gas), no su morfología.", wrong: "Incorrecto. Es Falso. El TSI y otras pruebas bioquímicas evalúan el metabolismo bacteriano (fermentación de glucosa, lactosa, sacarosa; producción de H₂S), no características morfológicas." },
+  16: { correct: "Correcto. En la fase logarítmica (exponencial) las células se dividen a tasa máxima y constante, el tiempo de generación es mínimo y la biomasa se duplica periódicamente.", wrong: "Incorrecto. La tasa de crecimiento máxima ocurre en la fase logarítmica o exponencial (fase log), donde las condiciones nutricionales permiten división celular a ritmo constante y máximo." },
+  17: { correct: "Correcto. Quimioheterótrofos: obtienen energía de reacciones de oxidación de compuestos orgánicos (quimio) y carbono de fuentes orgánicas (heterótrofo). Incluye la mayoría de bacterias patógenas y hongos.", wrong: "Incorrecto. Los microorganismos que usan compuestos orgánicos tanto como fuente de energía como de carbono son quimioheterótrofos. La mayoría de los patógenos humanos pertenecen a este grupo." },
+  18: { correct: "Correcto. La espectrofotometría mide la absorbancia o densidad óptica (DO) del cultivo a 600 nm; mayor turbidez = mayor DO = mayor concentración celular. Es un método indirecto y rápido.", wrong: "Incorrecto. La espectrofotometría (medición de densidad óptica a 600 nm) es el método indirecto que estima concentración celular por la turbidez del cultivo, sin necesidad de contar células directamente." },
+  19: { correct: "Correcto. El color de la luz visible por sí solo no es un factor abiótico determinante para la mayoría de los microorganismos no fotosintéticos. Temperatura, pH, presión osmótica, oxígeno y humedad sí son factores críticos.", wrong: "Incorrecto. El color de la luz visible no es un factor abiótico que afecte directamente el crecimiento de los microorganismos heterótrofos. Los factores clave son temperatura, pH, oxígeno, presión osmótica y humedad." },
+  20: { correct: "Correcto. La fermentación es un proceso anaerobio en el que compuestos orgánicos (como piruvato o acetoaldehído) actúan como aceptores finales de electrones, produciendo metabolitos como etanol o ácido láctico.", wrong: "Incorrecto. Es Verdadero. En fermentación, moléculas orgánicas sirven de aceptores finales de electrones. A diferencia de la respiración, no se requiere oxígeno ni cadena transportadora de electrones con O₂ terminal." }
+};
+
+function gradeExam() {
+  const cards = document.querySelectorAll('.question-card');
+  let correct = 0, wrong = 0, skipped = 0;
+  const unitStats = {1:{c:0,t:0}, 2:{c:0,t:0}, 3:{c:0,t:0}, 4:{c:0,t:0}};
+  let unanswered = [];
+
+  cards.forEach(card => {
+    const q = card.dataset.q;
+    const unit = parseInt(card.dataset.unit);
+    const correctAns = card.dataset.correct;
+    const selected = card.querySelector(`input[name="q${q}"]:checked`);
+    const fb = document.getElementById(`fb-${q}`);
+    const options = card.querySelectorAll('.option');
+
+    unitStats[unit].t++;
+
+    options.forEach(opt => {
+      opt.classList.remove('correct','wrong','reveal-correct','selected');
+    });
+
+    if (!selected) {
+      skipped++;
+      unanswered.push(q);
+      fb.className = 'feedback wrong-msg show';
+      fb.textContent = '⚠ Sin responder — la respuesta correcta está marcada en verde.';
+      options.forEach(opt => {
+        if (opt.querySelector('input').value === correctAns) opt.classList.add('reveal-correct');
+      });
+    } else {
+      const val = selected.value;
+      const chosenOption = selected.closest('.option');
+      if (val === correctAns) {
+        correct++;
+        unitStats[unit].c++;
+        chosenOption.classList.add('correct');
+        fb.className = 'feedback correct-msg show';
+        fb.textContent = '✓ Correcto — ' + feedbacks[q].correct;
+      } else {
+        wrong++;
+        chosenOption.classList.add('wrong');
+        options.forEach(opt => {
+          if (opt.querySelector('input').value === correctAns) opt.classList.add('reveal-correct');
+        });
+        fb.className = 'feedback wrong-msg show';
+        fb.textContent = '✗ Incorrecto — ' + feedbacks[q].wrong;
+      }
+    }
+    options.forEach(opt => { opt.style.pointerEvents = 'none'; });
+  });
+
+  if (unanswered.length > 0 && unanswered.length === cards.length) {
+    document.getElementById('warning').style.display = 'block';
+    document.getElementById('warning').textContent = 'Por favor responde al menos una pregunta antes de calificar.';
+    cards.forEach(card => {
+      card.querySelectorAll('.option').forEach(opt => { opt.style.pointerEvents = ''; });
+      const q = card.dataset.q;
+      document.getElementById(`fb-${q}`).className = 'feedback';
+    });
+    return;
+  }
+
+  document.getElementById('submit-btn').disabled = true;
+  const total = 20;
+  const pct = Math.round((correct / total) * 100);
+
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-wrong').textContent = wrong;
+  document.getElementById('r-skip').textContent = skipped;
+  document.getElementById('prog-bar').style.width = pct + '%';
+
+  [1,2,3,4].forEach(u => {
+    const p = unitStats[u].t > 0 ? Math.round((unitStats[u].c / unitStats[u].t) * 100) : 0;
+    document.getElementById(`u${u}-bar`).style.width = p + '%';
+    document.getElementById(`u${u}-pct`).textContent = p + '%';
+  });
+
+  let cls, title, msg;
+  if (pct >= 80) {
+    cls = 'excellent'; title = '¡Excelente base de conocimientos!';
+    msg = 'Demuestras sólidos conocimientos previos en microbiología. El curso reforzará y profundizará estos fundamentos para su aplicación biotecnológica.';
+  } else if (pct >= 60) {
+    cls = 'good'; title = 'Buena base, con áreas a reforzar';
+    msg = 'Tienes conocimientos fundamentales, pero hay temas que el curso te ayudará a consolidar. Pon atención especial a las unidades donde obtuviste menor puntaje.';
+  } else if (pct >= 40) {
+    cls = 'average'; title = 'Conocimientos en desarrollo';
+    msg = 'Es normal tener vacíos en este punto. El curso está diseñado para construir desde los fundamentos. Identifica las unidades donde necesitas mayor atención.';
+  } else {
+    cls = 'low'; title = 'Punto de partida ideal para aprender';
+    msg = 'Este es exactamente el propósito del diagnóstico: identificar lo que aprenderás. El curso de Microbiología te proporcionará todas las herramientas desde cero.';
+  }
+
+  const ring = document.getElementById('score-ring-el');
+  ring.className = 'score-ring ' + cls;
+  ring.textContent = pct + '%';
+
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+
+  const results = document.getElementById('results');
+  results.style.display = 'block';
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetExam() {
+  document.getElementById('exam-form').reset();
+  document.querySelectorAll('.question-card').forEach(card => {
+    card.querySelectorAll('.option').forEach(opt => {
+      opt.classList.remove('correct','wrong','reveal-correct','selected');
+      opt.style.pointerEvents = '';
+    });
+    const q = card.dataset.q;
+    const fb = document.getElementById(`fb-${q}`);
+    fb.className = 'feedback';
+    fb.textContent = '';
+  });
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('warning').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.option').forEach(opt => {
+  opt.addEventListener('click', function() {
+    const radio = this.querySelector('input[type="radio"]');
+    if (!radio || this.style.pointerEvents === 'none') return;
+    radio.checked = true;
+    const name = radio.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      r.closest('.option').classList.remove('selected');
+    });
+    this.classList.add('selected');
+  });
+});
+</script>
+</body>
+</html>
